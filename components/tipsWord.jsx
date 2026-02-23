@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import { Pressable,Image ,StyleSheet, Text, View, Switch } from "react-native";
+import { PlayersContext } from "../context/context";
 
 
 
@@ -17,7 +18,7 @@ const changeText = [{
     icon: require("../assets/images/cancelar.png")
 }]
 
-const [changeSwitch, setChangeSwitch] = useState(true)
+const {changeSwitch, setChangeSwitch} = useContext(PlayersContext)
 const [text, setText] = useState(changeText[0].text)
 const [icon, setIcon] = useState(changeText[0].icon)    
 
@@ -29,7 +30,8 @@ function handleChangeSwitch() {
         setIcon(changeText[1].icon)
     }else{
         setText(changeText[0].text)
-        setIcon(changeText[0].icon)}
+        setIcon(changeText[0].icon)
+    }
 
 }
 

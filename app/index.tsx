@@ -1,52 +1,38 @@
 import { useState } from "react";
-import {StyleSheet, Text, View } from "react-native";
+import {ScrollView, StyleSheet, Text, View } from "react-native";
 import  TipsWord  from "../components/tipsWord";
 import AddNewPlayer from "../components/addNewPlayer";
-import { PlayersProvider } from "../app-example/context/context";
+import { PlayersProvider } from "../context/context";
+import GameHeader from "../components/gameHeader";
 import Players from "../components/players";  
 
-export default function Index() {
-
-const word =[{
-  word : "clique aqui"
-},{
-    word : "Nao clique"
-}]
-
-const [state, setState] =  useState(word[0])
-
-  function pressableButton(){
-
-    if(state === word[0]){
-setState(A =>  A = word[1])
-    }else{
-      setState(A =>  A = word[0])
-
-    }
+export default function Index({}) {
 
 
-  }
+
 
 
   return (
-    <PlayersProvider>
-    <View style={style.container}>
-<TipsWord/>
-<AddNewPlayer/>
-<Players/>
-      <Text>Edit app/index.tsx to edit this screen.</Text>
-    </View>
-    </PlayersProvider>
+      <ScrollView>
+      <View style={style.container}>
+        <GameHeader/>
+        <TipsWord />
+        <AddNewPlayer />
+        <Players/>
+      </View>
+      </ScrollView>
   );
 }
 
 const style = StyleSheet.create({
 
   container:{
+        backgroundColor:"#F1F5F9",
         flex: 1,
-        justifyContent: "center",
+        justifyContent: "flex-start",
         alignItems: "center",
         gap: 20,
+        paddingTop: 20,
   }
 
 })

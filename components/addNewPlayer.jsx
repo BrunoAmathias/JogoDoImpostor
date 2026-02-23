@@ -2,15 +2,17 @@ import {View, Text, Image, TextInput, Pressable} from "react-native";
 import { StyleSheet } from "react-native";
 import { MaterialIcons } from '@expo/vector-icons';
 import { useState, useContext } from "react";
-import { PlayersProvider, PlayersContext } from "../app-example/context/context";
+import { PlayersContext } from "../context/context";
 
 
 
 export default function AddNewPlayer(){
 
 const [playerName, setPlayerName] = useState("")
-const {players, setPlayers} = useContext(PlayersContext)
-const [msgValidation, setMsgValidation] = useState("")
+const {players, setPlayers, addPlayer, msgValidation, setMsgValidation} = useContext(PlayersContext)
+
+
+
 
 function handleAddPlayer(){
     // lógica para adicionar jogador
@@ -29,8 +31,9 @@ function handleAddPlayer(){
     const updatedPlayers = [...players, playerName]
     setPlayers(updatedPlayers)
     setPlayerName("")
+    setMsgValidation("")
     console.log(updatedPlayers);
-
+    addPlayer(playerName)
 }
 
     return(
@@ -111,7 +114,7 @@ const style = StyleSheet.create({
         justifyContent:"center",
         paddingHorizontal: 10,
         gap: 10,
-        backgroundColor: "#2F80ED",
+        backgroundColor: "#1f96f2",
         borderRadius: 20,
         width: "100%",
         padding:20,

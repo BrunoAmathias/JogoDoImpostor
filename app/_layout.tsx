@@ -1,11 +1,11 @@
 import { Stack } from "expo-router";
-import { PlayersProvider } from "../app-example/context/context";
+import { PlayersProvider } from "../context/context";
 
 export default function RootLayout() {
 
   return (
     <PlayersProvider>
-      <Stack />
+      <Stack screenOptions={{ headerShown: false }} />
     </PlayersProvider>
   );
 }
